@@ -6,7 +6,7 @@ This is the Laravel backend API for the Accounting application.
 
 - PHP >= 8.1
 - Composer
-- MySQL/MariaDB
+- PostgreSQL
 
 ## Installation Instructions
 
