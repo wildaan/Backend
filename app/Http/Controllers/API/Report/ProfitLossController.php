@@ -116,7 +116,7 @@ class ProfitLossController extends Controller
     }
 
     /**
-     * Download Profit/Loss Report via Excel
+     * Laporan Excel
      */
     public function export(Request $request)
     {
@@ -131,7 +131,7 @@ class ProfitLossController extends Controller
         $sheet = $spreadsheet->getActiveSheet();
 
         // Titles
-        $sheet->setCellValue('A1', 'Laporan Profit/Loss');
+        $sheet->setCellValue('A1', 'Laporan');
         $sheet->setCellValue('A2', 'Periode: ' . $request->date_from . ' s/d ' . $request->date_to);
         $sheet->setCellValue('A3', 'Tanggal Generate: ' . now()->format('Y-m-d H:i:s'));
 
@@ -234,7 +234,7 @@ class ProfitLossController extends Controller
             $sheet->getColumnDimensionByColumn($i)->setAutoSize(true);
         }
 
-        $fileName = 'Profit_Loss_Report_' . time() . '.xlsx';
+        $fileName = 'Report_' . time() . '.xlsx';
 
         return response()->streamDownload(function() use ($spreadsheet) {
             $writer = new Xlsx($spreadsheet);
